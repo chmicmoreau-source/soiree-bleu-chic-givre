@@ -207,7 +207,7 @@ h2{
 .ajout button:hover{background:var(--givre);color:var(--nuit)}
 .ajout button:focus-visible,.ajout input:focus-visible{outline:2px solid var(--argent);outline-offset:2px}
 .role[hidden]{display:none}
-#roles-mot{color:var(--muet);font-size:.86rem;margin:1rem 0 0}
+#roles-mot,#roles-fixe{color:var(--muet);font-size:.86rem;margin:1rem 0 0}
 
 /* ---------- personne par personne ---------- */
 .cadre{overflow-x:auto;border:1px solid var(--trait);border-radius:4px;margin-top:1rem}
@@ -486,6 +486,7 @@ a{color:var(--givre)}
     </div>
   </div>
 
+  <p id="roles-fixe">Mickaël tient la caisse et le pointage à l'entrée — ce poste-là ne change pas.</p>
   <p id="roles-mot">Connecte-toi pour voir et modifier les affectations.</p>
 
   <div class="cadre">
@@ -498,14 +499,6 @@ a{color:var(--givre)}
     </table>
   </div>
 
-  <div class="jour" style="margin-top:1rem">
-    <h3>L'équipe</h3>
-    <ul>
-      <li>Diane, Antonia, Séverine, Émilie, Jade et Mickaël. <b>Présence obligatoire des six pendant toute la soirée</b> — on n'est pas assis comme des invités.</li>
-      <li>Mickaël tient la caisse et le pointage à l'entrée.</li>
-      <li>Les volontaires inscrits par l'onglet <em>Les postes</em> apparaissent ici dès qu'on leur donne un rôle.</li>
-    </ul>
-  </div>
 </section>
 
 <section>
@@ -594,8 +587,8 @@ On compte sur vous pour mettre le feu au dancefloor 💃🏽
 </script>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=202612131751"></script>
-<script src="acces.js?v=202612131751"></script>
+<script src="config.js?v=202612131856"></script>
+<script src="acces.js?v=202612131856"></script>
 <script>
 /* Les affectations, une fois la porte franchie.
 
