@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Déroulé de la soirée</title>
-<meta name="claude:search" content="Déroulé heure par heure d'une soirée à thème du 19 décembre 2026 dans une salle des fêtes : installation la veille, accueil, apéritif, dîner, bal, dessert, rangement. Chaque créneau nomme qui en a la charge. Une section liste ce qui reste à trancher et un encadré donne le message à envoyer aux invités, avec un bouton pour le copier. Ressemble à une feuille de route d'équipe ou à un conducteur d'événement, sur fond bleu nuit givré.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
@@ -23,7 +22,6 @@
   --muet:#627FA6;
   --trait:#1C3A68;
   --alerte:#FFB4A8;
-  --ok:#9BE3C4;
   --pas:clamp(1rem,3.2vw,1.6rem);
 }
 *{box-sizing:border-box}
@@ -38,13 +36,54 @@ body{
 .page{max-width:50rem;margin:0 auto;padding:var(--pas) var(--pas) 5rem}
 .dans-cadre .chapeau{padding-top:.6rem}
 .dans-cadre .page{padding-bottom:1.5rem}
+html.dans-cadre .chapeau-jour{display:none}
+
+/* ---------- la porte ---------- */
+#porte{
+  position:fixed;inset:0;z-index:50;background:var(--nuit);
+  display:flex;align-items:center;justify-content:center;padding:var(--pas);
+}
+#porte[hidden]{display:none}
+#porte-attente[hidden],#porte-refus[hidden],#porte-forme[hidden]{display:none}
+.porte-boite{max-width:24rem;width:100%}
+.porte-boite h2{
+  font:600 1.9rem/1.1 "Cormorant Garamond",Georgia,serif;color:var(--argent);margin:0 0 .3rem;
+}
+.porte-boite .sous{color:var(--muet);font-size:.9rem;margin:0 0 1.2rem}
+.porte-boite label{display:block;font-size:.84rem;color:var(--sourd);margin:0 0 .35rem}
+.porte-boite input{
+  width:100%;padding:.7rem .8rem;border-radius:3px;border:1px solid var(--trait);
+  background:var(--fond);color:var(--texte);font:inherit;
+}
+.porte-boite button{
+  margin-top:.7rem;width:100%;cursor:pointer;border:0;border-radius:3px;
+  padding:.75rem 1rem;background:var(--givre);color:var(--nuit);
+  font:600 .8rem/1 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;
+}
+.porte-mot{color:var(--alerte);font-size:.86rem;margin:.9rem 0 0}
+
+/* ---------- bandeau hors cadre ---------- */
+.chapeau-jour{
+  display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;
+  max-width:50rem;margin:0 auto;padding:1rem var(--pas) 0;
+}
+.chapeau-jour .retour{
+  color:var(--muet);text-decoration:none;
+  font:500 .78rem/1 "IBM Plex Mono",monospace;letter-spacing:.08em;
+}
+.chapeau-jour .retour:hover{color:var(--givre)}
+#moi{margin-left:auto;color:var(--muet);font-size:.8rem}
+#moi[hidden]{display:none}
+#moi button{
+  margin-left:.5rem;cursor:pointer;background:none;border:1px solid var(--trait);
+  color:var(--muet);border-radius:3px;padding:.25rem .5rem;font:inherit;font-size:.76rem;
+}
 
 /* ---------- en-tête ---------- */
 .chapeau{padding:2.2rem 0 1.4rem;border-bottom:1px solid var(--trait)}
 .sur{
   font:600 .72rem/1 "IBM Plex Mono",ui-monospace,monospace;
-  letter-spacing:.22em;text-transform:uppercase;color:var(--muet);
-  margin:0 0 .9rem;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--muet);margin:0 0 .9rem;
 }
 h1{
   font:600 clamp(2.1rem,1.4rem + 3.4vw,3.4rem)/1.05 "Cormorant Garamond",Georgia,serif;
@@ -62,8 +101,7 @@ h1 em{font-style:italic;color:var(--givre)}
 }
 .chiffre{background:var(--fond);padding:.85rem .95rem}
 .chiffre b{
-  display:block;
-  font:600 1.45rem/1.1 "IBM Plex Mono",ui-monospace,monospace;
+  display:block;font:600 1.45rem/1.1 "IBM Plex Mono",ui-monospace,monospace;
   font-variant-numeric:tabular-nums;color:var(--givre);
 }
 .chiffre span{display:block;font-size:.76rem;color:var(--muet);margin-top:.25rem;line-height:1.35}
@@ -89,9 +127,7 @@ h2{
   white-space:nowrap;padding-top:.08rem;
 }
 .heure small{display:block;font-weight:400;font-size:.72rem;color:var(--muet);letter-spacing:.02em}
-.quoi h3{
-  font:600 1.02rem/1.35 Figtree,system-ui,sans-serif;margin:0 0 .3rem;color:var(--texte);
-}
+.quoi h3{font:600 1.02rem/1.35 Figtree,system-ui,sans-serif;margin:0 0 .3rem;color:var(--texte)}
 .quoi p{margin:0 0 .45rem;color:var(--sourd)}
 .quoi p:last-child{margin-bottom:0}
 .qui{
@@ -112,6 +148,12 @@ h2{
   margin:.55rem 0 0;color:var(--muet);font-size:.84rem;
 }
 .lecon b{color:var(--sourd);font-weight:600}
+/* les noms affectés au rôle dont ce créneau dépend */
+.equipe-creneau{
+  margin:.5rem 0 0!important;font-size:.84rem;color:var(--sourd)!important;
+}
+.equipe-creneau b{color:var(--givre);font-weight:600}
+.equipe-creneau[hidden]{display:none}
 
 /* ---------- jour d'avant / d'après ---------- */
 .jour{
@@ -126,9 +168,50 @@ h2{
 .jour li{margin:.3rem 0}
 .jour li b{color:var(--texte);font-weight:600}
 
-/* ---------- tableaux ---------- */
-.cadre{overflow-x:auto;border:1px solid var(--trait);border-radius:4px}
-table{border-collapse:collapse;width:100%;min-width:30rem;font-size:.9rem}
+/* ---------- les rôles ---------- */
+.roles{display:grid;gap:.8rem}
+.role{
+  background:var(--fond);border:1px solid var(--trait);border-radius:4px;padding:.95rem 1.05rem;
+}
+.role-tete{display:flex;gap:.8rem;align-items:baseline;flex-wrap:wrap}
+.role-tete h3{font:600 1.02rem/1.3 Figtree,system-ui,sans-serif;margin:0;color:var(--texte)}
+.role-quand{color:var(--muet);font-size:.82rem}
+.role-cible{
+  margin-left:auto;white-space:nowrap;
+  font:500 .74rem/1 "IBM Plex Mono",monospace;color:var(--muet);
+}
+.role-cible b{color:var(--givre);font-variant-numeric:tabular-nums}
+.gens{display:flex;flex-wrap:wrap;gap:.4rem;margin:.75rem 0 0;align-items:center}
+.nom{
+  display:inline-flex;align-items:center;gap:.4rem;
+  background:var(--fond-haut);border:1px solid var(--trait);border-radius:999px;
+  padding:.3rem .5rem .3rem .75rem;font-size:.88rem;color:var(--texte);
+}
+.nom button{
+  cursor:pointer;border:0;background:none;color:var(--muet);
+  font:600 1rem/1 Figtree,system-ui,sans-serif;padding:0 .15rem;border-radius:50%;
+}
+.nom button:hover{color:var(--alerte)}
+.nom button:focus-visible{outline:2px solid var(--argent);outline-offset:2px}
+.vide{color:var(--muet);font-size:.88rem;font-style:italic}
+.ajout{display:flex;gap:.4rem;margin:.7rem 0 0;flex-wrap:wrap}
+.ajout input{
+  flex:1 1 9rem;min-width:0;padding:.45rem .6rem;border-radius:3px;
+  border:1px solid var(--trait);background:var(--nuit);color:var(--texte);font:inherit;font-size:.9rem;
+}
+.ajout button{
+  cursor:pointer;border:0;border-radius:3px;padding:.45rem .8rem;
+  background:var(--marque);color:var(--givre);
+  font:600 .74rem/1 "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;
+}
+.ajout button:hover{background:var(--givre);color:var(--nuit)}
+.ajout button:focus-visible,.ajout input:focus-visible{outline:2px solid var(--argent);outline-offset:2px}
+.role[hidden]{display:none}
+#roles-mot{color:var(--muet);font-size:.86rem;margin:1rem 0 0}
+
+/* ---------- personne par personne ---------- */
+.cadre{overflow-x:auto;border:1px solid var(--trait);border-radius:4px;margin-top:1rem}
+table{border-collapse:collapse;width:100%;min-width:24rem;font-size:.9rem}
 caption{text-align:left;color:var(--muet);font-size:.82rem;padding:.7rem .9rem;background:var(--fond)}
 th,td{text-align:left;padding:.62rem .9rem;border-top:1px solid var(--trait);vertical-align:top}
 thead th{
@@ -137,7 +220,7 @@ thead th{
 }
 tbody tr{background:var(--fond)}
 tbody td b{color:var(--texte)}
-td.n{font-variant-numeric:tabular-nums;font-family:"IBM Plex Mono",monospace;white-space:nowrap}
+td.rien{color:var(--muet);font-style:italic}
 
 /* ---------- à trancher ---------- */
 .trancher{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
@@ -151,8 +234,7 @@ td.n{font-variant-numeric:tabular-nums;font-family:"IBM Plex Mono",monospace;whi
 
 /* ---------- message aux invités ---------- */
 .message{
-  background:var(--fond-haut);border:1px solid var(--trait);border-radius:4px;
-  padding:1.1rem 1.2rem;
+  background:var(--fond-haut);border:1px solid var(--trait);border-radius:4px;padding:1.1rem 1.2rem;
 }
 .message pre{
   margin:0;white-space:pre-wrap;word-wrap:break-word;
@@ -166,6 +248,14 @@ td.n{font-variant-numeric:tabular-nums;font-family:"IBM Plex Mono",monospace;whi
 .copier:hover{background:var(--argent)}
 .copier:focus-visible{outline:2px solid var(--argent);outline-offset:3px}
 
+/* ---------- l'état des enregistrements ---------- */
+#etat-saisie{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;
+  background:var(--marque);color:var(--givre);
+  padding:.6rem var(--pas);font-size:.84rem;text-align:center;
+}
+#etat-saisie:empty{display:none}
+
 footer{
   margin-top:3.2rem;padding-top:1.2rem;border-top:1px solid var(--trait);
   color:var(--muet);font-size:.82rem;
@@ -175,10 +265,45 @@ a{color:var(--givre)}
 @media (max-width:30rem){
   .creneau{grid-template-columns:1fr;gap:.3rem}
   .heure small{display:inline;margin-left:.5rem}
+  .role-cible{margin-left:0;width:100%}
 }
 </style>
 </head>
 <body>
+
+<div id="porte" hidden>
+  <div class="porte-boite">
+    <h2>À la porte</h2>
+    <p class="sous">Le déroulé de la soirée. On entre par son adresse mail, sans mot de passe.</p>
+
+    <form id="porte-forme" hidden>
+      <label for="porte-mail">Ton adresse mail</label>
+      <input type="email" id="porte-mail" autocomplete="email" inputmode="email" required
+             placeholder="prenom@exemple.fr">
+      <button type="submit" id="porte-ok">Recevoir mon lien de connexion</button>
+    </form>
+
+    <div id="porte-attente" hidden>
+      <p>Un lien vient de partir vers <b id="porte-adresse"></b>.</p>
+      <p class="sous">Ouvre-le depuis ce téléphone. Le lien ne sert qu'une fois.</p>
+    </div>
+
+    <div id="porte-refus" hidden>
+      <p><b id="porte-refus-mail"></b> ne fait pas partie de l'équipe.</p>
+      <p class="sous">Demande à Mickaël d'ajouter cette adresse.</p>
+    </div>
+
+    <p class="porte-mot" id="porte-mot"></p>
+  </div>
+</div>
+
+<div class="chapeau-jour">
+  <a class="retour" href="index.html" target="_top">&larr; Accueil</a>
+  <div id="moi" hidden>connecté en tant que <b id="moi-nom"></b>
+    <button type="button" id="deconnexion">Sortir</button>
+  </div>
+</div>
+
 <div class="page">
 
 <header class="chapeau">
@@ -191,7 +316,7 @@ a{color:var(--givre)}
   <div class="chiffre"><b>18h30 → 1h</b><span>Accueil, puis dîner dansant</span></div>
   <div class="chiffre"><b>200</b><span>Personnes attendues, pour 200 places</span></div>
   <div class="chiffre"><b>131</b><span>Invitations vivantes</span></div>
-  <div class="chiffre"><b>6</b><span>Organisateurs, 0 bénévole inscrit</span></div>
+  <div class="chiffre"><b id="chiffre-equipe">6</b><span id="chiffre-equipe-mot">Organisateurs</span></div>
 </div>
 
 <section>
@@ -220,90 +345,99 @@ a{color:var(--givre)}
 
 <section>
   <h2>La soirée</h2>
-  <p class="intro-section">Deux heures seulement entre l'accueil et le bal : c'est serré, et c'est voulu.</p>
+  <p class="intro-section">Deux heures seulement entre l'accueil et le bal : c'est serré, et c'est voulu. Sous chaque créneau, les personnes affectées au rôle dont il dépend.</p>
   <ol class="frise">
 
-    <li class="creneau pivot">
+    <li class="creneau pivot" data-role="Service et bar pendant la soirée">
       <div class="heure">18h30<small>45 min</small></div>
       <div class="quoi">
         <h3>Accueil et apéro de bienvenue</h3>
         <p>Buffet d'apéritif côté scène, flûtes réutilisables. Pointage à l'entrée au fur et à mesure.</p>
         <span class="qui">2 pers. à l'apéritif</span><span class="qui">1 pers. au pointage</span>
+        <p class="equipe-creneau" hidden></p>
       </div>
     </li>
 
-    <li class="creneau">
+    <li class="creneau" data-role="Installation de la salle">
       <div class="heure">19h20<small>10 min</small></div>
       <div class="quoi">
         <h3>Démontage de la table d'apéritif</h3>
         <p>Elle doit avoir disparu avant que tout le monde s'asseye, sinon elle coupe l'accès au buffet.</p>
         <span class="qui">Installation</span>
+        <p class="equipe-creneau" hidden></p>
       </div>
     </li>
 
-    <li class="creneau pivot">
+    <li class="creneau pivot" data-role="Photos, musique, animation">
       <div class="heure">19h30<small>10 min</small></div>
       <div class="quoi">
         <h3>Tout le monde s'assoit — mot d'accueil et prière</h3>
         <p>L'animateur lance la soirée, puis la prière. <b>Le frère qui la dit reste à désigner.</b></p>
         <span class="qui">Animation</span>
+        <p class="equipe-creneau" hidden></p>
       </div>
     </li>
 
-    <li class="creneau">
+    <li class="creneau" data-role="Photos, musique, animation">
       <div class="heure">19h40<small>5 min</small></div>
       <div class="quoi">
         <h3>La question qui donne l'ordre de passage</h3>
         <p>Une question rapide, rangée par rangée. Pas un jeu : l'an dernier on a perdu du temps là-dessus et le buffet a bouchonné.</p>
         <div class="lecon"><b>Leçon de 2025 —</b> « il faut que ça pulse pour vite passer sur le dancefloor ».</div>
         <span class="qui">Animation</span>
+        <p class="equipe-creneau" hidden></p>
       </div>
     </li>
 
-    <li class="creneau">
+    <li class="creneau" data-role="Service et bar pendant la soirée">
       <div class="heure">19h45<small>1 h 15</small></div>
       <div class="quoi">
         <h3>Dîner — deux files au buffet</h3>
         <p>Les rangées passent dans l'ordre annoncé. Message anti-gaspillage, et le rappel qui compte : <b>ne pas jeter les couverts</b>, ils sont réutilisables.</p>
         <div class="lecon"><b>Leçon de 2025 —</b> une seule file et trop peu de service : on avait fini à 21h30 au lieu de 21h.</div>
         <span class="qui">5 pers. au service</span><span class="qui">3 pers. en cuisine</span>
+        <p class="equipe-creneau" hidden></p>
       </div>
     </li>
 
-    <li class="creneau pivot">
+    <li class="creneau pivot" data-role="Photos, musique, animation">
       <div class="heure">21h00</div>
       <div class="quoi">
         <h3>Ouverture du bal — chorégraphie</h3>
         <p>Le DJ prend la main après la chorégraphie apprise à l'avance. C'est l'heure qu'on s'était promis de tenir : une demi-heure plus tôt qu'en 2025.</p>
         <span class="qui">DJ</span><span class="qui">Animation</span>
+        <p class="equipe-creneau" hidden></p>
       </div>
     </li>
 
-    <li class="creneau">
+    <li class="creneau" data-role="Service et bar pendant la soirée">
       <div class="heure">23h00<small>30 min</small></div>
       <div class="quoi">
         <h3>Dessert, café et thé</h3>
         <p>Service au buffet, petites assiettes en carton. La musique ne s'arrête pas.</p>
         <span class="qui">Service</span><span class="qui">Café / thé</span>
+        <p class="equipe-creneau" hidden></p>
       </div>
     </li>
 
-    <li class="creneau pivot">
+    <li class="creneau pivot" data-role="Photos, musique, animation">
       <div class="heure">01h00</div>
       <div class="quoi">
         <h3>Dernier morceau, puis extinction de la sono</h3>
         <p>Tranché par Mickaël le 13 décembre. Une demi-heure plus tôt qu'en 2025, et le rangement enchaîne dans la foulée.</p>
         <span class="qui">DJ</span>
+        <p class="equipe-creneau" hidden></p>
       </div>
     </li>
 
-    <li class="creneau">
+    <li class="creneau" data-role="Rangement le samedi soir">
       <div class="heure">01h00<small>1 h</small></div>
       <div class="quoi">
         <h3>Rangement et remise en ordre pour le dimanche</h3>
         <p>On ne rend pas la salle — les clefs partent lundi 8h — mais <b>la fête « Tour du monde » s'installe ici dimanche</b>. Tables, sol, cuisine, poubelles sorties. Une salle non nettoyée, c'est 200 € de forfait.</p>
         <p>Avec une fin à 1h, l'équipe de rangement termine vers 2h : <b>prévoyez que ce ne soient pas les mêmes qui installent la fête le dimanche matin.</b></p>
         <span class="qui">Rangement samedi soir</span>
+        <p class="equipe-creneau" hidden></p>
       </div>
     </li>
 
@@ -312,24 +446,64 @@ a{color:var(--givre)}
 
 <section>
   <h2>Qui fait quoi</h2>
-  <p class="intro-section">Quatre rôles sont ouverts à l'inscription sur le site. Au 13 décembre, personne ne s'est inscrit : les effectifs ci-dessous sont ceux qu'il faut atteindre, pas ceux qu'on a.</p>
+  <p class="intro-section">Ajoute ou retire un nom : chacun voit le changement tout de suite, et il remonte dans la frise ci-dessus. Les effectifs visés sont ceux qui nous avaient manqué l'an dernier.</p>
+
+  <div class="roles">
+    <div class="role" data-role="Installation de la salle">
+      <div class="role-tete">
+        <h3>Installation de la salle</h3>
+        <span class="role-quand">Vendredi 17h → samedi après-midi</span>
+        <span class="role-cible">il faut <b>6 à 8</b></span>
+      </div>
+      <div class="gens"></div>
+    </div>
+
+    <div class="role" data-role="Service et bar pendant la soirée">
+      <div class="role-tete">
+        <h3>Service et bar</h3>
+        <span class="role-quand">18h30 → 23h30</span>
+        <span class="role-cible">il faut <b>9</b></span>
+      </div>
+      <div class="gens"></div>
+    </div>
+
+    <div class="role" data-role="Photos, musique, animation">
+      <div class="role-tete">
+        <h3>Photos, musique, animation</h3>
+        <span class="role-quand">Toute la soirée</span>
+        <span class="role-cible">il faut <b>2</b> + le DJ</span>
+      </div>
+      <div class="gens"></div>
+    </div>
+
+    <div class="role" data-role="Rangement le samedi soir">
+      <div class="role-tete">
+        <h3>Rangement</h3>
+        <span class="role-quand">Samedi, fin de soirée</span>
+        <span class="role-cible">il faut <b>8</b> et plus</span>
+      </div>
+      <div class="gens"></div>
+    </div>
+  </div>
+
+  <p id="roles-mot">Connecte-toi pour voir et modifier les affectations.</p>
+
   <div class="cadre">
     <table>
-      <caption>Effectifs visés, d'après ce qui avait manqué en 2025.</caption>
-      <thead><tr><th>Rôle</th><th>Quand</th><th>Il faut</th></tr></thead>
-      <tbody>
-        <tr><td><b>Installation de la salle</b></td><td>Vendredi 17h → samedi après-midi</td><td class="n">6 à 8</td></tr>
-        <tr><td><b>Service et bar</b></td><td>18h30 → 23h30</td><td class="n">5 au service, 3 en cuisine, 1 au café</td></tr>
-        <tr><td><b>Photos, musique, animation</b></td><td>Toute la soirée</td><td class="n">2, plus le DJ</td></tr>
-        <tr><td><b>Rangement</b></td><td>Samedi, fin de soirée</td><td class="n">8 et plus</td></tr>
+      <caption>Personne par personne — ce que chacun tient sur la soirée.</caption>
+      <thead><tr><th>Qui</th><th>Ses rôles</th></tr></thead>
+      <tbody id="par-personne">
+        <tr><td colspan="2" class="rien">Rien n'est encore affecté.</td></tr>
       </tbody>
     </table>
   </div>
+
   <div class="jour" style="margin-top:1rem">
     <h3>L'équipe</h3>
     <ul>
       <li>Diane, Antonia, Séverine, Émilie, Jade et Mickaël. <b>Présence obligatoire des six pendant toute la soirée</b> — on n'est pas assis comme des invités.</li>
       <li>Mickaël tient la caisse et le pointage à l'entrée.</li>
+      <li>Les volontaires inscrits par l'onglet <em>Les postes</em> apparaissent ici dès qu'on leur donne un rôle.</li>
     </ul>
   </div>
 </section>
@@ -381,7 +555,7 @@ Le programme 😎
 Nous vous accueillons dès 18h30 avec un apéro de bienvenue.
 Puis place au dîner dansant à 19h30 précises, jusqu'à 1h.
 
-Tenue glamour, bleu & argent ✨
+Tenue glamour, bleu &amp; argent ✨
 Chacun apporte ce qui est indiqué sur son invitation — salé, sucré ou spécialité — plus une boisson dans tous les cas.
 
 On compte sur vous pour mettre le feu au dancefloor 💃🏽
@@ -396,7 +570,11 @@ On compte sur vous pour mettre le feu au dancefloor 💃🏽
 </footer>
 
 </div>
+
+<div id="etat-saisie"></div>
+
 <script>
+/* Le bouton de copie ne dépend de personne : il marche porte fermée. */
 (function () {
   var bouton = document.getElementById("bouton");
   var texte = document.getElementById("texte");
@@ -410,31 +588,223 @@ On compte sur vous pour mettre le feu au dancefloor 💃🏽
         function () { dit("Copié"); },
         function () { dit("Sélectionne et copie à la main"); }
       );
-    } catch (e) {
-      dit("Sélectionne et copie à la main");
-    }
+    } catch (e) { dit("Sélectionne et copie à la main"); }
   });
 })();
 </script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="config.js?v=202612131751"></script>
+<script src="acces.js?v=202612131751"></script>
 <script>
-/* Montree dans l'onglet « Deroule » du tableau de bord, cette page annonce sa
-   hauteur au cadre qui la porte : un seul ascenseur, celui de la page. Meme
-   message que celui qu'emet acces.js pour le pointage et les postes. */
-(function () {
-  if (window.top === window.self) { return; }
-  document.documentElement.classList.add("dans-cadre");
-  var derniere = 0;
-  var annoncer = function () {
-    var h = Math.ceil(document.documentElement.scrollHeight);
-    if (Math.abs(h - derniere) < 2) { return; }
-    derniere = h;
-    try { window.parent.postMessage({ givre: "hauteur", px: h }, "*"); } catch (e) {}
-  };
-  window.addEventListener("load", annoncer);
-  window.addEventListener("resize", annoncer);
-  if (window.ResizeObserver) { new ResizeObserver(annoncer).observe(document.documentElement); }
-  else { setInterval(annoncer, 700); }
-})();
+/* Les affectations, une fois la porte franchie.
+
+   Un document par rôle dans la collection « deroule » : deux personnes qui
+   modifient deux rôles différents ne s'écrasent donc jamais. Le contenu tient
+   en trois champs — le nom exact du rôle, la liste des prénoms, et qui a
+   touché en dernier.
+
+   Le déroulé lui-même est écrit en dur dans la page : il se lit porte fermée,
+   et seules les affectations ont besoin de la base. */
+function demarrer() {
+  "use strict";
+
+  var ROLES = [].slice.call(document.querySelectorAll(".role[data-role]"))
+    .map(function (e) { return e.getAttribute("data-role"); });
+
+  var affect = {};          // rôle -> [prénoms]
+  var col = null;
+  var moi = (window.givreMoi && window.givreMoi.nom) || "";
+
+  function $(id) { return document.getElementById(id); }
+  function etat(mot) { $("etat-saisie").textContent = mot || ""; }
+
+  /* Un identifiant stable, lisible, et qui ne dépend pas des accents : le rôle
+     peut être renommé dans Paramètres sans que la clé change de forme. */
+  function cle(role) {
+    return "equipe-" + role.toLowerCase()
+      .normalize("NFD").replace(/[̀-ͯ]/g, "")
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  }
+
+  function gensDe(role) { return (affect[role] || []).slice(); }
+
+  function dessinerUnRole(bloc) {
+    var role = bloc.getAttribute("data-role");
+    var gens = gensDe(role);
+    var zone = bloc.querySelector(".gens");
+    zone.textContent = "";
+
+    if (!gens.length) {
+      var rien = document.createElement("span");
+      rien.className = "vide";
+      rien.textContent = "Personne pour l'instant.";
+      zone.appendChild(rien);
+    }
+    gens.forEach(function (nom) {
+      var puce = document.createElement("span");
+      puce.className = "nom";
+      puce.appendChild(document.createTextNode(nom));
+      var croix = document.createElement("button");
+      croix.type = "button";
+      croix.textContent = "×";
+      croix.title = "Retirer " + nom + " de « " + role + " »";
+      croix.setAttribute("aria-label", croix.title);
+      croix.addEventListener("click", function () { retirer(role, nom); });
+      puce.appendChild(croix);
+      zone.appendChild(puce);
+    });
+
+    if (!bloc.querySelector(".ajout")) {
+      var forme = document.createElement("form");
+      forme.className = "ajout";
+      var champ = document.createElement("input");
+      champ.type = "text";
+      champ.placeholder = "Ajouter un prénom";
+      champ.setAttribute("aria-label", "Ajouter quelqu'un à « " + role + " »");
+      champ.autocomplete = "off";
+      var ok = document.createElement("button");
+      ok.type = "submit";
+      ok.textContent = "Ajouter";
+      forme.appendChild(champ);
+      if (moi) {
+        var vite = document.createElement("button");
+        vite.type = "button";
+        vite.textContent = moi;
+        vite.title = "M'ajouter à « " + role + " »";
+        vite.addEventListener("click", function () { ajouter(role, moi); });
+        forme.appendChild(vite);
+      }
+      forme.appendChild(ok);
+      forme.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (ajouter(role, champ.value)) { champ.value = ""; }
+      });
+      bloc.appendChild(forme);
+    }
+  }
+
+  function dessinerFrise() {
+    [].slice.call(document.querySelectorAll(".creneau[data-role]")).forEach(function (c) {
+      var gens = gensDe(c.getAttribute("data-role"));
+      var ligne = c.querySelector(".equipe-creneau");
+      ligne.textContent = "";
+      if (!gens.length) { ligne.hidden = true; return; }
+      ligne.appendChild(document.createTextNode("Sur ce créneau : "));
+      var b = document.createElement("b");
+      b.textContent = gens.join(", ");
+      ligne.appendChild(b);
+      ligne.hidden = false;
+    });
+  }
+
+  function dessinerPersonnes() {
+    var par = {};
+    ROLES.forEach(function (r) {
+      gensDe(r).forEach(function (n) { (par[n] = par[n] || []).push(r); });
+    });
+    var noms = Object.keys(par).sort(function (a, b) { return a.localeCompare(b, "fr"); });
+    var corps = $("par-personne");
+    corps.textContent = "";
+
+    if (!noms.length) {
+      var tr = document.createElement("tr");
+      var td = document.createElement("td");
+      td.colSpan = 2;
+      td.className = "rien";
+      td.textContent = "Rien n'est encore affecté.";
+      tr.appendChild(td);
+      corps.appendChild(tr);
+    }
+    noms.forEach(function (n) {
+      var tr = document.createElement("tr");
+      var qui = document.createElement("td");
+      var fort = document.createElement("b");
+      fort.textContent = n;
+      qui.appendChild(fort);
+      var quoi = document.createElement("td");
+      quoi.textContent = par[n].join(" · ");
+      tr.appendChild(qui);
+      tr.appendChild(quoi);
+      corps.appendChild(tr);
+    });
+
+    var total = noms.length;
+    $("chiffre-equipe").textContent = String(total);
+    $("chiffre-equipe-mot").textContent = total
+      ? "Personnes affectées, tous rôles confondus"
+      : "Organisateurs, personne d'affecté";
+  }
+
+  function dessiner() {
+    [].slice.call(document.querySelectorAll(".role[data-role]")).forEach(dessinerUnRole);
+    dessinerFrise();
+    dessinerPersonnes();
+  }
+
+  /* Une écriture ne part qu'après avoir changé l'affichage : la page répond
+     tout de suite, et le réseau suit. */
+  function poser(role, gens) {
+    affect[role] = gens;
+    dessiner();
+    if (!col) { return; }
+    col.doc(cle(role)).set({
+      role: role, gens: gens,
+      par: moi || null, maj: new Date().toISOString()
+    }).then(function () { etat(""); }, function (e) {
+      etat("Le changement n'a pas pu être enregistré : " + (e && e.message ? e.message : "la base a refusé") + ".");
+    });
+  }
+
+  function ajouter(role, nom) {
+    nom = (nom || "").trim().replace(/\s+/g, " ");
+    if (!nom) { return false; }
+    var gens = gensDe(role);
+    var deja = gens.some(function (x) {
+      return x.localeCompare(nom, "fr", { sensitivity: "base" }) === 0;
+    });
+    if (deja) {
+      etat(nom + " tient déjà « " + role + " ».");
+      return true;
+    }
+    gens.push(nom);
+    poser(role, gens);
+    return true;
+  }
+
+  function retirer(role, nom) {
+    poser(role, gensDe(role).filter(function (x) { return x !== nom; }));
+  }
+
+  dessiner();
+
+  window.claude.use("db").then(function (db) {
+    if (!db) {
+      $("roles-mot").textContent = "Feuille partagée indisponible : les affectations "
+        + "ne peuvent pas être enregistrées. Le déroulé, lui, reste à jour.";
+      return;
+    }
+    col = db.collection("deroule");
+    $("roles-mot").textContent = "Chaque nom ajouté ou retiré est partagé en direct avec l'équipe.";
+    col.onSnapshot(function (snap) {
+      var neuf = {};
+      snap.docs.forEach(function (d) {
+        var c = d.data() || {};
+        if (c.role && Object.prototype.toString.call(c.gens) === "[object Array]") {
+          neuf[c.role] = c.gens.filter(function (x) { return typeof x === "string"; });
+        }
+      });
+      affect = neuf;
+      dessiner();
+    }, function (e) {
+      $("roles-mot").textContent = "Les affectations n'ont pas pu être lues : "
+        + (e && e.message ? e.message : "la base a refusé") + ".";
+    });
+  }, function () {
+    $("roles-mot").textContent = "Feuille partagée indisponible.";
+  });
+}
+window.demarrer = demarrer;
 </script>
 </body>
 </html>
