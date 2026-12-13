@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Déroulé de la soirée</title>
+<meta name="claude:search" content="Déroulé heure par heure d'une soirée à thème du 19 décembre 2026 dans une salle des fêtes : installation la veille, accueil, apéritif, dîner, bal, dessert, rangement. Chaque créneau nomme qui en a la charge. Une section liste ce qui reste à trancher et un encadré donne le message à envoyer aux invités, avec un bouton pour le copier. Ressemble à une feuille de route d'équipe ou à un conducteur d'événement, sur fond bleu nuit givré.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Un seul monde visuel, assumé : la nuit glacée de l'affiche. Charte relevée
+   sur elle — bleu de marque #001E7E, argent #E8E8EC, givre #DCECFA. */
+:root{
+  --nuit:#000C3C;
+  --fond:#001844;
+  --fond-haut:#002357;
+  --marque:#001E7E;
+  --givre:#DCECFA;
+  --argent:#E8E8EC;
+  --texte:#F0FCFC;
+  --sourd:#9DB4CE;
+  --muet:#627FA6;
+  --trait:#1C3A68;
+  --alerte:#FFB4A8;
+  --ok:#9BE3C4;
+  --pas:clamp(1rem,3.2vw,1.6rem);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--nuit);
+  color:var(--texte);
+  font:400 clamp(1rem,.96rem + .28vw,1.08rem)/1.62 Figtree,"Segoe UI",system-ui,sans-serif;
+  letter-spacing:.005em;
+}
+.page{max-width:50rem;margin:0 auto;padding:var(--pas) var(--pas) 5rem}
+.dans-cadre .chapeau{padding-top:.6rem}
+.dans-cadre .page{padding-bottom:1.5rem}
+
+/* ---------- en-tête ---------- */
+.chapeau{padding:2.2rem 0 1.4rem;border-bottom:1px solid var(--trait)}
+.sur{
+  font:600 .72rem/1 "IBM Plex Mono",ui-monospace,monospace;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--muet);
+  margin:0 0 .9rem;
+}
+h1{
+  font:600 clamp(2.1rem,1.4rem + 3.4vw,3.4rem)/1.05 "Cormorant Garamond",Georgia,serif;
+  margin:0 0 .5rem;color:var(--argent);text-wrap:balance;
+}
+h1 em{font-style:italic;color:var(--givre)}
+.dessous{color:var(--sourd);margin:0;max-width:38rem}
+
+/* ---------- bandeau de chiffres ---------- */
+.chiffres{
+  display:grid;gap:1px;background:var(--trait);
+  grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));
+  border:1px solid var(--trait);border-radius:4px;overflow:hidden;
+  margin:1.6rem 0 2.4rem;
+}
+.chiffre{background:var(--fond);padding:.85rem .95rem}
+.chiffre b{
+  display:block;
+  font:600 1.45rem/1.1 "IBM Plex Mono",ui-monospace,monospace;
+  font-variant-numeric:tabular-nums;color:var(--givre);
+}
+.chiffre span{display:block;font-size:.76rem;color:var(--muet);margin-top:.25rem;line-height:1.35}
+
+/* ---------- sections ---------- */
+section{margin:2.8rem 0 0}
+h2{
+  font:600 clamp(1.35rem,1.1rem + 1vw,1.75rem)/1.2 "Cormorant Garamond",Georgia,serif;
+  color:var(--argent);margin:0 0 .25rem;letter-spacing:.01em;
+}
+.intro-section{color:var(--muet);font-size:.88rem;margin:0 0 1.3rem}
+
+/* ---------- la frise ---------- */
+.frise{list-style:none;margin:0;padding:0}
+.creneau{
+  display:grid;grid-template-columns:5.2rem 1fr;gap:0 1rem;
+  padding:1rem 0;border-top:1px solid var(--trait);
+}
+.creneau:first-child{border-top:0}
+.heure{
+  font:600 1rem/1.35 "IBM Plex Mono",ui-monospace,monospace;
+  font-variant-numeric:tabular-nums;color:var(--givre);
+  white-space:nowrap;padding-top:.08rem;
+}
+.heure small{display:block;font-weight:400;font-size:.72rem;color:var(--muet);letter-spacing:.02em}
+.quoi h3{
+  font:600 1.02rem/1.35 Figtree,system-ui,sans-serif;margin:0 0 .3rem;color:var(--texte);
+}
+.quoi p{margin:0 0 .45rem;color:var(--sourd)}
+.quoi p:last-child{margin-bottom:0}
+.qui{
+  display:inline-block;font:500 .72rem/1 "IBM Plex Mono",ui-monospace,monospace;
+  letter-spacing:.08em;text-transform:uppercase;
+  color:var(--givre);background:var(--marque);
+  padding:.34rem .55rem;border-radius:3px;margin:.35rem .35rem 0 0;
+}
+.pivot .heure{color:var(--argent)}
+.pivot .quoi h3::after{
+  content:"à l'heure près";
+  font:500 .66rem/1 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--nuit);background:var(--givre);padding:.26rem .42rem;border-radius:3px;
+  margin-left:.5rem;vertical-align:.14em;white-space:nowrap;
+}
+.lecon{
+  border-left:2px solid var(--muet);padding:.1rem 0 .1rem .8rem;
+  margin:.55rem 0 0;color:var(--muet);font-size:.84rem;
+}
+.lecon b{color:var(--sourd);font-weight:600}
+
+/* ---------- jour d'avant / d'après ---------- */
+.jour{
+  background:var(--fond);border:1px solid var(--trait);border-radius:4px;
+  padding:1.1rem 1.2rem;margin:0 0 1rem;
+}
+.jour h3{
+  font:600 .76rem/1 "IBM Plex Mono",monospace;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--givre);margin:0 0 .7rem;
+}
+.jour ul{margin:0;padding-left:1.1rem;color:var(--sourd)}
+.jour li{margin:.3rem 0}
+.jour li b{color:var(--texte);font-weight:600}
+
+/* ---------- tableaux ---------- */
+.cadre{overflow-x:auto;border:1px solid var(--trait);border-radius:4px}
+table{border-collapse:collapse;width:100%;min-width:30rem;font-size:.9rem}
+caption{text-align:left;color:var(--muet);font-size:.82rem;padding:.7rem .9rem;background:var(--fond)}
+th,td{text-align:left;padding:.62rem .9rem;border-top:1px solid var(--trait);vertical-align:top}
+thead th{
+  background:var(--fond-haut);color:var(--givre);border-top:0;
+  font:600 .72rem/1.2 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;
+}
+tbody tr{background:var(--fond)}
+tbody td b{color:var(--texte)}
+td.n{font-variant-numeric:tabular-nums;font-family:"IBM Plex Mono",monospace;white-space:nowrap}
+
+/* ---------- à trancher ---------- */
+.trancher{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
+.trancher li{
+  background:var(--fond);border:1px solid var(--trait);border-left:2px solid var(--alerte);
+  border-radius:4px;padding:.8rem 1rem;
+}
+.trancher h3{font:600 1rem/1.3 Figtree,system-ui,sans-serif;margin:0 0 .25rem;color:var(--texte)}
+.trancher p{margin:0;color:var(--sourd);font-size:.9rem}
+.trancher .froid{border-left-color:var(--muet)}
+
+/* ---------- message aux invités ---------- */
+.message{
+  background:var(--fond-haut);border:1px solid var(--trait);border-radius:4px;
+  padding:1.1rem 1.2rem;
+}
+.message pre{
+  margin:0;white-space:pre-wrap;word-wrap:break-word;
+  font:400 .92rem/1.6 Figtree,system-ui,sans-serif;color:var(--texte);
+}
+.copier{
+  margin-top:.9rem;appearance:none;cursor:pointer;
+  font:600 .78rem/1 "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--nuit);background:var(--givre);border:0;border-radius:3px;padding:.65rem 1rem;
+}
+.copier:hover{background:var(--argent)}
+.copier:focus-visible{outline:2px solid var(--argent);outline-offset:3px}
+
+footer{
+  margin-top:3.2rem;padding-top:1.2rem;border-top:1px solid var(--trait);
+  color:var(--muet);font-size:.82rem;
+}
+a{color:var(--givre)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:30rem){
+  .creneau{grid-template-columns:1fr;gap:.3rem}
+  .heure small{display:inline;margin-left:.5rem}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="chapeau">
+  <p class="sur">Samedi 19 décembre 2026 · Salle Camille Barbier, Le Passage</p>
+  <h1>Déroulé de <em>Bleu, Chic &amp; Givré</em></h1>
+  <p class="dessous">Ce qui se passe, à quelle heure, et qui l'a en charge. Les horaires reprennent ceux de Gold &amp; Diamant, corrigés des trois leçons qu'on en avait tirées&nbsp;: danser plus tôt, deux files au buffet, plus de monde au service.</p>
+</header>
+
+<div class="chiffres">
+  <div class="chiffre"><b>18h30 → 1h</b><span>Accueil, puis dîner dansant</span></div>
+  <div class="chiffre"><b>200</b><span>Personnes attendues, pour 200 places</span></div>
+  <div class="chiffre"><b>131</b><span>Invitations vivantes</span></div>
+  <div class="chiffre"><b>6</b><span>Organisateurs, 0 bénévole inscrit</span></div>
+</div>
+
+<section>
+  <h2>La veille, vendredi 18 décembre</h2>
+  <p class="intro-section">Les clefs sont à nous dès vendredi soir : tout le gros de l'installation se fait là, pas le samedi matin.</p>
+  <div class="jour">
+    <h3>Vendredi</h3>
+    <ul>
+      <li><b>16h30</b> — remise des clefs et état des lieux avec la mairie. <b>Le signataire du contrat doit être présent</b> — c'est lui le responsable de la manifestation.</li>
+      <li><b>À partir de 17h</b> — montage des tables : <b>6 rangées de 9 plateaux bout à bout</b>, en travers de la largeur, 36 places par rangée. Passages latéraux de 1,50 m, rien devant l'issue de secours.</li>
+      <li>Nappage, pliage des serviettes en éventail, couverts.</li>
+      <li>Sono et jeu de lumières du DJ, piste de 6,00 × 3,65 m devant la scène.</li>
+      <li>Déco et <b>coin photo</b> — à placer franchement, pas dans un angle mort.</li>
+    </ul>
+  </div>
+  <div class="jour">
+    <h3>Samedi, dans la journée</h3>
+    <ul>
+      <li>Finitions de déco, <b>mise en place des deux lignes de buffet</b> (une de chaque côté), table d'apéritif côté scène.</li>
+      <li>Poste café / thé installé et <b>un responsable nommé</b>.</li>
+      <li><b>17h30 — toute l'équipe sur place.</b> À partir de là, chacun tient son périmètre.</li>
+      <li><b>18h15</b> — l'entrée est prête : la page <em>Jour J</em> ouverte sur un téléphone chargé, la liste à jour.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>La soirée</h2>
+  <p class="intro-section">Deux heures seulement entre l'accueil et le bal : c'est serré, et c'est voulu.</p>
+  <ol class="frise">
+
+    <li class="creneau pivot">
+      <div class="heure">18h30<small>45 min</small></div>
+      <div class="quoi">
+        <h3>Accueil et apéro de bienvenue</h3>
+        <p>Buffet d'apéritif côté scène, flûtes réutilisables. Pointage à l'entrée au fur et à mesure.</p>
+        <span class="qui">2 pers. à l'apéritif</span><span class="qui">1 pers. au pointage</span>
+      </div>
+    </li>
+
+    <li class="creneau">
+      <div class="heure">19h20<small>10 min</small></div>
+      <div class="quoi">
+        <h3>Démontage de la table d'apéritif</h3>
+        <p>Elle doit avoir disparu avant que tout le monde s'asseye, sinon elle coupe l'accès au buffet.</p>
+        <span class="qui">Installation</span>
+      </div>
+    </li>
+
+    <li class="creneau pivot">
+      <div class="heure">19h30<small>10 min</small></div>
+      <div class="quoi">
+        <h3>Tout le monde s'assoit — mot d'accueil et prière</h3>
+        <p>L'animateur lance la soirée, puis la prière. <b>Le frère qui la dit reste à désigner.</b></p>
+        <span class="qui">Animation</span>
+      </div>
+    </li>
+
+    <li class="creneau">
+      <div class="heure">19h40<small>5 min</small></div>
+      <div class="quoi">
+        <h3>La question qui donne l'ordre de passage</h3>
+        <p>Une question rapide, rangée par rangée. Pas un jeu : l'an dernier on a perdu du temps là-dessus et le buffet a bouchonné.</p>
+        <div class="lecon"><b>Leçon de 2025 —</b> « il faut que ça pulse pour vite passer sur le dancefloor ».</div>
+        <span class="qui">Animation</span>
+      </div>
+    </li>
+
+    <li class="creneau">
+      <div class="heure">19h45<small>1 h 15</small></div>
+      <div class="quoi">
+        <h3>Dîner — deux files au buffet</h3>
+        <p>Les rangées passent dans l'ordre annoncé. Message anti-gaspillage, et le rappel qui compte : <b>ne pas jeter les couverts</b>, ils sont réutilisables.</p>
+        <div class="lecon"><b>Leçon de 2025 —</b> une seule file et trop peu de service : on avait fini à 21h30 au lieu de 21h.</div>
+        <span class="qui">5 pers. au service</span><span class="qui">3 pers. en cuisine</span>
+      </div>
+    </li>
+
+    <li class="creneau pivot">
+      <div class="heure">21h00</div>
+      <div class="quoi">
+        <h3>Ouverture du bal — chorégraphie</h3>
+        <p>Le DJ prend la main après la chorégraphie apprise à l'avance. C'est l'heure qu'on s'était promis de tenir : une demi-heure plus tôt qu'en 2025.</p>
+        <span class="qui">DJ</span><span class="qui">Animation</span>
+      </div>
+    </li>
+
+    <li class="creneau">
+      <div class="heure">23h00<small>30 min</small></div>
+      <div class="quoi">
+        <h3>Dessert, café et thé</h3>
+        <p>Service au buffet, petites assiettes en carton. La musique ne s'arrête pas.</p>
+        <span class="qui">Service</span><span class="qui">Café / thé</span>
+      </div>
+    </li>
+
+    <li class="creneau pivot">
+      <div class="heure">01h00</div>
+      <div class="quoi">
+        <h3>Dernier morceau, puis extinction de la sono</h3>
+        <p>Tranché par Mickaël le 13 décembre. Une demi-heure plus tôt qu'en 2025, et le rangement enchaîne dans la foulée.</p>
+        <span class="qui">DJ</span>
+      </div>
+    </li>
+
+    <li class="creneau">
+      <div class="heure">01h00<small>1 h</small></div>
+      <div class="quoi">
+        <h3>Rangement et remise en ordre pour le dimanche</h3>
+        <p>On ne rend pas la salle — les clefs partent lundi 8h — mais <b>la fête « Tour du monde » s'installe ici dimanche</b>. Tables, sol, cuisine, poubelles sorties. Une salle non nettoyée, c'est 200 € de forfait.</p>
+        <p>Avec une fin à 1h, l'équipe de rangement termine vers 2h : <b>prévoyez que ce ne soient pas les mêmes qui installent la fête le dimanche matin.</b></p>
+        <span class="qui">Rangement samedi soir</span>
+      </div>
+    </li>
+
+  </ol>
+</section>
+
+<section>
+  <h2>Qui fait quoi</h2>
+  <p class="intro-section">Quatre rôles sont ouverts à l'inscription sur le site. Au 13 décembre, personne ne s'est inscrit : les effectifs ci-dessous sont ceux qu'il faut atteindre, pas ceux qu'on a.</p>
+  <div class="cadre">
+    <table>
+      <caption>Effectifs visés, d'après ce qui avait manqué en 2025.</caption>
+      <thead><tr><th>Rôle</th><th>Quand</th><th>Il faut</th></tr></thead>
+      <tbody>
+        <tr><td><b>Installation de la salle</b></td><td>Vendredi 17h → samedi après-midi</td><td class="n">6 à 8</td></tr>
+        <tr><td><b>Service et bar</b></td><td>18h30 → 23h30</td><td class="n">5 au service, 3 en cuisine, 1 au café</td></tr>
+        <tr><td><b>Photos, musique, animation</b></td><td>Toute la soirée</td><td class="n">2, plus le DJ</td></tr>
+        <tr><td><b>Rangement</b></td><td>Samedi, fin de soirée</td><td class="n">8 et plus</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="jour" style="margin-top:1rem">
+    <h3>L'équipe</h3>
+    <ul>
+      <li>Diane, Antonia, Séverine, Émilie, Jade et Mickaël. <b>Présence obligatoire des six pendant toute la soirée</b> — on n'est pas assis comme des invités.</li>
+      <li>Mickaël tient la caisse et le pointage à l'entrée.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Ce qui reste à trancher</h2>
+  <p class="intro-section">Six points, à J-6. Le premier change le déroulé ci-dessus. L'heure de fin, elle, est désormais tranchée : 1h.</p>
+  <ol class="trancher">
+    <li>
+      <h3>Alcool ou non</h3>
+      <p>En 2025 la réponse avait été non, annoncée dans le groupe. La fête du dimanche a tranché non pour elle, mais rien n'est posé pour la soirée. S'il y a une buvette, il faut <b>une autorisation de débit temporaire</b> demandée en mairie.</p>
+    </li>
+    <li>
+      <h3>Le frère qui dit la prière</h3>
+      <p>À désigner et à prévenir avant le jour J.</p>
+    </li>
+    <li class="froid">
+      <h3>L'attestation d'assurance responsabilité civile</h3>
+      <p>Exigée par le règlement, <b>au nom du signataire du contrat</b>, pas de celui qui a payé. À joindre au contrat.</p>
+    </li>
+    <li class="froid">
+      <h3>La SACEM</h3>
+      <p>L'accord des sociétés d'auteurs est exigé dès qu'il y a de la musique.</p>
+    </li>
+    <li class="froid">
+      <h3>Les chaises</h3>
+      <p>Le plan compte 216 places. Le nombre de chaises disponibles n'a jamais été vérifié en mairie.</p>
+    </li>
+    <li class="froid">
+      <h3>Le DJ</h3>
+      <p>400 € avec la sono, toujours à payer. La caisse les couvre largement — le détail est dans l'onglet <em>Argent</em>.</p>
+    </li>
+  </ol>
+</section>
+
+<section>
+  <h2>Le message aux invités</h2>
+  <p class="intro-section">Prêt à coller dans le groupe, sur le modèle de celui de l'an dernier.</p>
+  <div class="message">
+<pre id="texte">Hello les ami(e)s 🥳
+
+Nous y sommes : samedi 19 décembre 2026
+Salle Camille Barbier
+169-125 rue Camille Barbier, 38490 Le Passage
+
+⚠️ Attention, ce n'est pas l'adresse qui figurait sur les premières invitations : c'était celle de la mairie. Notez bien la rue Camille Barbier.
+
+Le programme 😎
+Nous vous accueillons dès 18h30 avec un apéro de bienvenue.
+Puis place au dîner dansant à 19h30 précises, jusqu'à 1h.
+
+Tenue glamour, bleu & argent ✨
+Chacun apporte ce qui est indiqué sur son invitation — salé, sucré ou spécialité — plus une boisson dans tous les cas.
+
+On compte sur vous pour mettre le feu au dancefloor 💃🏽
+
+« Un temps pour danser » — Ecclésiaste 3:4</pre>
+    <button class="copier" type="button" id="bouton">Copier le message</button>
+  </div>
+</section>
+
+<footer>
+  Arrêté au 13 décembre 2026, d'après le classeur de gestion, le contrat de la salle et le retour d'expérience de Gold &amp; Diamant. Les horaires marqués « à l'heure près » sont ceux qui font tomber tout le reste s'ils glissent.
+</footer>
+
+</div>
+<script>
+(function () {
+  var bouton = document.getElementById("bouton");
+  var texte = document.getElementById("texte");
+  bouton.addEventListener("click", function () {
+    var dit = function (mot) {
+      bouton.textContent = mot;
+      setTimeout(function () { bouton.textContent = "Copier le message"; }, 2200);
+    };
+    try {
+      navigator.clipboard.writeText(texte.textContent).then(
+        function () { dit("Copié"); },
+        function () { dit("Sélectionne et copie à la main"); }
+      );
+    } catch (e) {
+      dit("Sélectionne et copie à la main");
+    }
+  });
+})();
+</script>
+<script>
+/* Montree dans l'onglet « Deroule » du tableau de bord, cette page annonce sa
+   hauteur au cadre qui la porte : un seul ascenseur, celui de la page. Meme
+   message que celui qu'emet acces.js pour le pointage et les postes. */
+(function () {
+  if (window.top === window.self) { return; }
+  document.documentElement.classList.add("dans-cadre");
+  var derniere = 0;
+  var annoncer = function () {
+    var h = Math.ceil(document.documentElement.scrollHeight);
+    if (Math.abs(h - derniere) < 2) { return; }
+    derniere = h;
+    try { window.parent.postMessage({ givre: "hauteur", px: h }, "*"); } catch (e) {}
+  };
+  window.addEventListener("load", annoncer);
+  window.addEventListener("resize", annoncer);
+  if (window.ResizeObserver) { new ResizeObserver(annoncer).observe(document.documentElement); }
+  else { setInterval(annoncer, 700); }
+})();
+</script>
+</body>
+</html>

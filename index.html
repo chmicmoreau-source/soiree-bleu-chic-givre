@@ -1009,7 +1009,7 @@
   /* La hauteur de depart n'est qu'une attente : la page encadree annonce
      la sienne des qu'elle est dessinee, et le cadre s'y ajuste. Un seul
      ascenseur, celui de la page. */
-  #cadre-pointage, #cadre-postes {
+  #cadre-pointage, #cadre-postes, #cadre-deroule {
     display: block; width: 100%; height: 620px;
     border: 0; background: var(--nuit); transition: height .2s;
   }
@@ -1088,6 +1088,7 @@
     <button role="tab" id="t-weekend" aria-controls="v-weekend" aria-selected="false">Le week-end</button>
       <button role="tab" id="t-porte" aria-controls="v-porte" aria-selected="false">Jour J</button>
       <button role="tab" id="t-postes" aria-controls="v-postes" aria-selected="false">Les postes</button>
+      <button role="tab" id="t-deroule" aria-controls="v-deroule" aria-selected="false">Déroulé</button>
   </nav>
 
   <div class="volet" role="tabpanel" id="v-apercu" aria-labelledby="t-apercu">
@@ -1562,6 +1563,21 @@
     </section>
   </div>
 
+  <div class="volet" role="tabpanel" id="v-deroule" aria-labelledby="t-deroule" hidden>
+    <section>
+      <h2>Déroulé</h2>
+      <p class="chapeau">
+        Ce qui se passe, à quelle heure, et qui l'a en charge — de la remise des
+        clefs le vendredi au rangement du samedi soir.
+        <a href="deroule.html" class="plein-ecran">L'ouvrir en plein écran &rarr;</a>
+      </p>
+      <div class="cadre-porte">
+        <iframe id="cadre-deroule" data-src="deroule.html" title="Déroulé de la soirée"
+                loading="lazy"></iframe>
+      </div>
+    </section>
+  </div>
+
   <footer>
     <p>
       Chiffres du classeur <b>Liste soirée — Bleu Chic &amp; Givré.xlsx</b>, arrêtés au
@@ -1578,8 +1594,8 @@
 
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="config.js?v=202611211318"></script>
-<script src="acces.js?v=202611211318"></script>
+<script src="config.js?v=202612131116"></script>
+<script src="acces.js?v=202612131116"></script>
 <script>
 /* Les onglets « Jour J » et « Les postes » montrent de vraies pages dans un
    cadre. Chacune annonce sa hauteur une fois dessinée ; le cadre s'y ajuste,
@@ -1588,7 +1604,7 @@ window.addEventListener("message", function (e) {
   if (e.origin !== window.location.origin) { return; }
   var m = e.data;
   if (!m || m.givre !== "hauteur") { return; }
-  ["cadre-pointage", "cadre-postes"].forEach(function (id) {
+  ["cadre-pointage", "cadre-postes", "cadre-deroule"].forEach(function (id) {
     var vue = document.getElementById(id);
     if (vue && vue.contentWindow === e.source) {
       vue.style.height = Math.max(260, m.px) + "px";
@@ -1820,7 +1836,7 @@ function demarrer() {
     // seule la liste des invitations reclame toute la largeur disponible
     var cadre = document.querySelector(".page");
     if (cadre) { cadre.classList.toggle("large", id === "invitations"); }
-    ["porte:cadre-pointage", "postes:cadre-postes"].forEach(function (paire) {
+    ["porte:cadre-pointage", "postes:cadre-postes", "deroule:cadre-deroule"].forEach(function (paire) {
       var bout = paire.split(":");
       if (id !== bout[0]) { return; }
       var vue = document.getElementById(bout[1]);
